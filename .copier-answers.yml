@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier
+_commit: 52d4e42
+_src_path: https://github.com/oarepo/nrp-app-copier
+admin_email: david.rocek@cesnet.cz
+languages: ''
+repository_description: Repository for collecting data from ASU CAS
+repository_human_name: Soldata
+use_ccmm: true
