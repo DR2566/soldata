@@ -1,0 +1,6 @@
+# Changes here will be overwritten by Copier
+_commit: 91ced10
+_src_path: https://github.com/oarepo/nrp-model-copier
+base_model: ccmm
+model_description: A data model for storing solar images at daily granularity
+model_human_name: Solset

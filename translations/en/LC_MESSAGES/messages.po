@@ -1,0 +1,156 @@
+#
+msgid ""
+msgstr ""
+
+#: invenio.cfg:28
+msgid "Soldata"
+msgstr ""
+
+#: invenio.cfg:29
+msgid "Repository for collecting data from ASU CAS"
+msgstr ""
+
+#: invenio.cfg:41
+msgid "Community owner"
+msgstr ""
+
+#: invenio.cfg:42
+msgid "Can manage community."
+msgstr ""
+
+#: invenio.cfg:50
+msgid "Curator"
+msgstr ""
+
+#: invenio.cfg:51
+msgid "Can curate records."
+msgstr ""
+
+#: invenio.cfg:58
+msgid "Submitter"
+msgstr ""
+
+#: invenio.cfg:59
+msgid "Can submit records to the community."
+msgstr ""
+
+#: invenio.cfg:65
+msgid "Reader"
+msgstr ""
+
+#: invenio.cfg:66
+msgid "Community member with read permissions."
+msgstr ""
+
+#: invenio.cfg:79
+msgid "Default Community Workflow"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/ui/solset/__init__.py:61
+msgid "Upload Solset"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/ui/solset/templates/semantic-ui/solset/record_detail/main.html:60
+msgid "Record title"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/footer.html:24
+msgid "Contact"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:5
+msgid "You've successfully installed Invenio RDM!"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:7
+msgid "What is ahead?"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:17
+msgid "Configure"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:20
+msgid ""
+"Configure the datamodel, resource types, permissions and much more to make "
+"it suit your needs! For more information on how to do it visit the"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:22
+msgid "configuration section in the docs"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:34
+msgid "Customize"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:37
+msgid ""
+"Customize the layout and adapt the styling to match your institution's. See "
+"how to do so"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:39
+msgid "here"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:50
+msgid "Use it!"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:52
+msgid "Use and explore your InvenioRDM instance."
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:54
+msgid "Use"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:68
+msgid "Docs"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:77
+msgid "Code"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:84
+msgid "To disable this section, add"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/intro_section.html:86
+msgid "to your invenio.cfg file."
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/site_footer.html:14
+msgid "Version"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/site_footer.html:16
+msgid "Powered by"
+msgstr ""
+
+#: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/site_footer.html:17
+msgid "InvenioRDM"
+msgstr ""
+
+msgid "No creation date found."
+msgstr ""
+
+msgid "No description"
+msgstr ""
+
+msgid "No publication date found."
+msgstr ""
+
+msgid "No resource type"
+msgstr ""
+
+msgid "No title"
+msgstr ""
+
+msgid "Uploaded on "
+msgstr ""
+
+msgid "Published in:"
+msgstr ""
