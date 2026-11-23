@@ -40,7 +40,3 @@ module-name = ["common", "i18n", "ui", "models"]
 [build-system]
 requires = ["uv_build>=0.8.7,<0.9.0"]
 build-backend = "uv_build"
-
-
-[tool.uv.sources]
-invenio-cli = { path = "/Users/dr/Desktop/cesnet/code/invenio/invenio-cli", editable = true }

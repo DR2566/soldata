@@ -1,0 +1,70 @@
+- id: hst
+  props:
+    name: Hubble Space Telescope
+    date_of_built: "1990-04-24"
+  title:
+    en: Hubble Space Telescope
+    cs: Hubbleův vesmírný dalekohled
+- id: jwst
+  props:
+    name: James Webb Space Telescope
+    date_of_built: "2021-12-25"
+  title:
+    en: James Webb Space Telescope
+    cs: Vesmírný dalekoh Jamese Webba
+- id: vlt
+  props:
+    name: Very Large Telescope
+    date_of_built: "1998-05-27"
+  title:
+    en: Very Large Telescope
+    cs: Velký dalekohled (VLT)
+- id: keck1
+  props:
+    name: W. M. Keck Observatory Telescope 1
+    date_of_built: "1993"
+  title:
+    en: Keck I Telescope
+    cs: Dalekohled Keck I
+- id: arecibo
+  props:
+    name: Arecibo Telescope
+    date_of_built: "1963"
+  title:
+    en: Arecibo Telescope
+    cs: Radioteleskop Arecibo
+- id: alma
+  props:
+    name: Atacama Large Millimeter Array
+    date_of_built: "2013"
+  title:
+    en: Atacama Large Millimeter Array
+    cs: Atacamská velká milimetrová pole (ALMA)
+- id: subaru
+  props:
+    name: Subaru Telescope
+    date_of_built: "1999"
+  title:
+    en: Subaru Telescope
+    cs: Dalekohled Subaru
+- id: gemini-north
+  props:
+    name: Gemini North Telescope
+    date_of_built: "1999"
+  title:
+    en: Gemini North Telescope
+    cs: Dalekohled Gemini North
+- id: spitzer
+  props:
+    name: Spitzer Space Telescope
+    date_of_built: "2003-08-25"
+  title:
+    en: Spitzer Space Telescope
+    cs: Vesmírný dalekohled Spitzer
+- id: chandra
+  props:
+    name: Chandra X-ray Observatory
+    date_of_built: "1999-07-23"
+  title:
+    en: Chandra X-ray Observatory
+    cs: Rentgenová observatoř Chandra

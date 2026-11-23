@@ -1,0 +1,3 @@
+telescopes:
+  pid-type: v-tel
+  data-file: vocabularies/telescopes.yaml
