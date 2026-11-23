@@ -9,3 +9,6 @@ Metadata:
       items:
         type: vocabulary
         vocabulary-type: languages
+    telescopes:
+      type: vocabulary
+      vocabulary-type: telescopes
