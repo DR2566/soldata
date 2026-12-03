@@ -1,0 +1,19 @@
+- metadata:
+    title: "abc"
+    languages:
+      - id: eng
+    telescopes:
+      id: hst
+    publication_date: "2026-10-11"
+    creators:
+      - person_or_org:
+          type: "personal"
+          name: "Doseděl, Martin"
+          given_name: "Martin"
+          family_name: "Doseděl"
+
+    resource_type:
+      id: "dataset"
+
+  files:
+    enabled: false

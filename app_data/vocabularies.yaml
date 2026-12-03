@@ -1,3 +1,15 @@
-telescopes:
-  pid-type: v-tel
-  data-file: vocabularies/telescopes.yaml
+instruments:
+  pid-type: instruments
+  data-file: vocabularies/instruments.yaml
+
+measurement-types:
+  pid-type: measurementTypes
+  data-file: vocabularies/measurement-types.yaml
+
+phenomenon-types:
+  pid-type: phenomenonTypes
+  data-file: vocabularies/phenomenon-types.yaml
+
+units:
+  pid-type: units
+  data-file: vocabularies/phenomenon-types.yaml

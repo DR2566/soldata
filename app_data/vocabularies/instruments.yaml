@@ -1,0 +1,6 @@
+- id: spase://OND/Instrument/Ondrejov/HASN
+  title:
+    cs: spase://OND/Instrument/Ondrejov/HASN
+    en: spase://OND/Instrument/Ondrejov/HASN
+  props:
+    type: Imager

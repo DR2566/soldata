@@ -1,14 +1,200 @@
 # Definition of metadata for solset. Please do not add ccmm model here,
 # add the ccmm_preset instead.
-Metadata:
+
+FileIndex:
+  type: object
   properties:
-    title:
-      type: fulltext+keyword
-    languages:
+    datetime:
+      type: datetime
+      label:
+        en: Observation time
+        cs: Čas pozorování
+    data_url:
+      type: url
+      label:
+        en: Data URL
+        cs: URL dat
+    preview_url:
+      type: url
+      label:
+        en: Preview URL
+        cs: URL náhledu
+    bounding_box:
       type: array
       items:
-        type: vocabulary
-        vocabulary-type: languages
-    telescopes:
+        type: double
+      label:
+        en: Bounding box
+        cs: Ohraničující rámec
+
+Unit:
+  type: keyword
+  label:
+    cz: Jednotka
+    en: Unit
+  enum: [ "nm", "Angstrom", "MHz", "GHz" ]
+
+WavelengthRange:
+  type: object
+  properties:
+    WaveQuantity:
+      type: keyword
+      label:
+        en: Wave quantity
+        cs: Vlnová veličina
+    Low:
+      type: double
+      label:
+        en: Minimum wavelength
+        cs: Minimální vlnová délka
+    High:
+      type: double
+      label:
+        en: Maximum wavelength
+        cs: Maximální vlnová délka
+    Units:
+      type: Unit
+      label:
+        en: Wavelength units
+        cs: Jednotky vlnové délky
+
+FrequencyRange:
+  type: object
+  properties:
+    WaveQuantity:
+      type: keyword
+      label:
+        en: Wave quantity
+        cs: Vlnová veličina
+    Low:
+      type: double
+      label:
+        en: Minimum frequency
+        cs: Minimální frekvence
+    High:
+      type: double
+      label:
+        en: Maximum frequency
+        cs: Maximální frekvence
+    Units:
+      type: Unit
+      label:
+        en: Frequency units
+        cs: Jednotky frekvence
+
+SpaseWave:
+  type: polymorphic
+  label:
+    en: Wave
+    cs: Vlnění
+  discriminator: WaveQuantity
+  oneof:
+    - discriminator: Frequency
+      type: object
+      properties:
+        FrequencyRange:
+          type: FrequencyRange
+    - discriminator: Wavelength
+      type: object
+      properties:
+        WavelengthRange:
+          type: WavelengthRange
+
+SpaseParameter:
+  type: object
+  properties:
+    Wave:
+      type: SpaseWave
+      label:
+        en: Wave
+        cs: Vlna
+
+Spase:
+  type: object
+  properties:
+    ObservatoryID:
+      type: keyword
+      label:
+        en: Observatory ID
+        cs: ID observatoře
+      enum: [ "spase://OND/Observatory/Ondrejov" ]
+    MeasurementType:
+      type: keyword
+      label:
+        en: Measurement type
+        cs: Typ měření
+      enum: [ "ImageIntensity", "Spectrum" ]
+    Instrument:
       type: vocabulary
-      vocabulary-type: telescopes
+      vocabulary-type: instruments
+      label:
+        en: Instrument
+        cs: Instrument
+    PhenomenonType:
+      type: vocabulary
+      vocabulary-type: phenomenon-types
+      label:
+        en: Phenomenon type
+        cs: Typ jevu
+    ProviderProcessingLevel:
+      type: keyword
+      label:
+        en: Provider processing level
+        cs: Úroveň zpracování
+      enum: [ "Level 0", "Level 1", "Level 2" ]
+    Keyword:
+      type: keyword
+      label:
+        en: Keyword
+        cs: Klíčové slovo
+      enum: ["Full Disc", "Detail"]
+    Parameter:
+      type: SpaseParameter
+      label:
+        en: Parameter
+        cs: Parametr
+    StartDate:
+      type: datetime
+      label:
+        en: Start date
+        cs: Začátek
+    StopDate:
+      type: datetime
+      label:
+        en: Stop date
+        cs: Konec
+
+Metadata:
+  type: object
+  properties:
+    spase:
+      type: Spase
+      label:
+        en: SPASE metadata
+        cs: SPASE metadata
+
+    preview_movie:
+      type: url
+      label:
+        en: Preview movie
+        cs: Náhledové video
+
+    file_count:
+      type: int
+      label:
+        en: Number of files
+        cs: Počet souborů
+
+    total_size_mb:
+      type: double
+      label:
+        en: Total size (MB)
+        cs: Celková velikost (MB)
+
+    file_index:
+      type: array
+      items:
+        type: FileIndex
+      label:
+        en: File Indices
+        cs: Snímky
