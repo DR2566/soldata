@@ -30,7 +30,7 @@ FileIndex:
 Unit:
   type: keyword
   label:
-    cz: Jednotka
+    cs: Jednotka
     en: Unit
   enum: [ "nm", "Angstrom", "MHz", "GHz" ]
 
@@ -131,11 +131,11 @@ Spase:
         en: Instrument
         cs: Instrument
     PhenomenonType:
-      type: vocabulary
-      vocabulary-type: phenomenon-types
+      type: keyword
       label:
         en: Phenomenon type
         cs: Typ jevu
+      enum: ["SolarFlare", "ActiveRegion"]
     ProviderProcessingLevel:
       type: keyword
       label:

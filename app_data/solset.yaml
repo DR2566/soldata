@@ -1,19 +1,28 @@
 - metadata:
-    title: "abc"
-    languages:
-      - id: eng
-    telescopes:
-      id: hst
-    publication_date: "2026-10-11"
-    creators:
-      - person_or_org:
-          type: "personal"
-          name: "Doseděl, Martin"
-          given_name: "Martin"
-          family_name: "Doseděl"
-
-    resource_type:
-      id: "dataset"
-
+    spase:
+      ObservatoryID: "spase://OND/Observatory/Ondrejov"
+      MeasurementType: "ImageIntensity"
+      Instrument: "spase://OND/Instrument/Ondrejov/HASN"
+      PhenomenonType: "SolarFlare"
+      ProviderProcessingLevel: "Level 1"
+      Keyword: "Full Disc"
+      Parameter:
+        Wave:
+          WaveQuantity: "Wavelength"
+          WavelengthRange:
+            WaveQuantity: "Wavelength"
+            Low: 400.0
+            High: 700.0
+            Units: "nm"
+      StartDate: "2026-01-15T10:00:00Z"
+      StopDate: "2026-01-15T12:00:00Z"
+    preview_movie: "https://example.com/solset-preview.mp4"
+    file_count: 3
+    total_size_mb: 1024.5
+    file_index:
+      - datetime: "2026-01-15T10:00:00Z"
+        data_url: "https://example.com/data/file1.fits"
+        preview_url: "https://example.com/data/preview1.png"
+        bounding_box: [10.0, 20.0, 30.0, 40.0]
   files:
     enabled: false
