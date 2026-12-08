@@ -2712,14 +2712,14 @@ wheels = [
 
 [[package]]
 name = "ipython-pygments-lexers"
-version = "1.1.1"
+version = "1.2.0"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "pygments" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ef/4c/5dd1d8af08107f88c7f741ead7a40854b8ac24ddf9ae850afbcf698aa552/ipython_pygments_lexers-1.1.1.tar.gz", hash = "sha256:09c0138009e56b6854f9535736f4171d855c8c08a563a0dcd8022f78355c7e81", size = 8393, upload-time = "2025-01-17T11:24:34.505Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/14/80/39a908d732c42694677cae5fa8d4023483f8b2fb4a0f62aec404a18be4fc/ipython_pygments_lexers-1.2.0.tar.gz", hash = "sha256:d610f5400a7a0d81db15fb96b0a066d422b574b1f1af7c93910435b5f4a34d68", size = 9319, upload-time = "2026-12-03T14:19:55.84Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d9/33/1f075bf72b0b747cb3288d011319aaf64083cf2efef8354174e3ed4540e2/ipython_pygments_lexers-1.1.1-py3-none-any.whl", hash = "sha256:a9462224a505ade19a605f71f8fa63c2048833ce50abc86768a0d81d876dc81c", size = 8074, upload-time = "2025-01-17T11:24:33.271Z" },
+    { url = "https://files.pythonhosted.org/packages/af/01/dcd28874ec2754588980cba7d957322b08e1ce916373353fa9a41433a979/ipython_pygments_lexers-1.2.0-py3-none-any.whl", hash = "sha256:6e3bff09c54a4f39050fcf99b4da5e07442831ba14cd1d1537728adf5222ad1f", size = 8746, upload-time = "2026-12-03T14:19:54.589Z" },
 ]
 
 [[package]]
@@ -4885,14 +4885,14 @@ wheels = [
 
 [[package]]
 name = "pytest-github-actions-annotate-failures"
-version = "0.4.2"
+version = "0.4.3"
 source = { registry = "https://gitlab.cesnet.cz/api/v4/projects/1408/packages/pypi/simple" }
 dependencies = [
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/a0/bdb91581b03c41016c78e16b8ec36c34d8508206fcb30f1951c9cdff2e97/pytest_github_actions_annotate_failures-0.4.2.tar.gz", hash = "sha256:5dd18304512361788bc7b5c5c805db853f03f4950c6be09b088de6bab8e2e6c9", size = 12158, upload-time = "2026-06-19T15:59:17.445Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/20/3b/6e2d0ecc1d8bde46a6c5d264b9c39d4795164bfa6cb7782d9b86c9f0c2d8/pytest_github_actions_annotate_failures-0.4.3.tar.gz", hash = "sha256:f928cb11af8272ec3eadd51bba8e6395cc3d7f54cf2652b73127b2394f055854", size = 14065, upload-time = "2026-12-06T21:26:16.587Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/09/c44e658f3a27c588c2017d858c8b0fa962612af9b74326beabbf010c839c/pytest_github_actions_annotate_failures-0.4.2-py3-none-any.whl", hash = "sha256:02911cd3b55f235328a334f8ca6037a89944398b8e8b028c82de97111eff4071", size = 6151, upload-time = "2026-06-19T15:59:16.486Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/8e/026f853a991aeffc9cc3434b2146aa68e71c7159e6de92df20009bbfc798/pytest_github_actions_annotate_failures-0.4.3-py3-none-any.whl", hash = "sha256:6a9cb6ba8e437f9933d007334824d561bf9f452b05823cefd456b7f8dc240eeb", size = 6256, upload-time = "2026-12-06T21:26:15.735Z" },
 ]
 
 [[package]]

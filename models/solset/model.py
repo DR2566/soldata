@@ -6,7 +6,7 @@ from __future__ import annotations
 from invenio_i18n import lazy_gettext as _
 from oarepo_model.api import model
 from oarepo_model.datatypes.registry import from_yaml
-from ccmm_invenio.models import ccmm_production_preset_1_1_0
+from ccmm_invenio.models import ccmm_preset_1_1_0
 from oarepo_communities.model.presets import communities_preset
 from oarepo_requests.model.presets.requests import requests_preset
 from oarepo_workflows.model.presets import workflows_preset
@@ -19,7 +19,7 @@ solset_model = model(
     description="A data model for storing solar images at daily granularity",
     presets=[
 
-        ccmm_production_preset_1_1_0,
+        ccmm_preset_1_1_0,
 
 
         # NRP workflows (configure_workflows in invenio.cfg), oarepo-requests

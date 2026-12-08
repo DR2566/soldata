@@ -1,0 +1,54 @@
+- id: "spase://OND/Observatory/Ondrejov"
+  title:
+    cs: Ondřejov
+    en: Ondrejov
+
+- id: "spase://ASU/Observatory/Klet"
+  title:
+    cs: Kleť
+    en: Klet
+
+- id: "spase://FZU/Observatory/LomnickyStit"
+  title:
+    cs: Lomnický štít
+    en: Lomnicky Stit
+
+- id: "spase://CUNI/Observatory/PanskaVes"
+  title:
+    cs: Panská Ves
+    en: Panska Ves
+
+- id: "spase://ASU/Observatory/Pruhonice"
+  title:
+    cs: Průhonice
+    en: Pruhonice
+
+- id: "spase://ASU/Observatory/Upice"
+  title:
+    cs: Úpice
+    en: Upice
+
+- id: "spase://MUNI/Observatory/Brno"
+  title:
+    cs: Hvězdárna a planetárium Brno
+    en: Brno Observatory and Planetarium
+
+- id: "spase://VSE/Observatory/Modra"
+  title:
+    cs: Modra
+    en: Modra
+
+- id: "spase://SAV/Observatory/SkalnatePleso"
+  title:
+    cs: Skalnaté pleso
+    en: Skalnate Pleso
+
+- id: "spase://SAV/Observatory/Hurbanovo"
+  title:
+    cs: Hurbanovo
+    en: Hurbanovo
+
+- id: "spase://GFU/Observatory/Budkov"
+  title:
+    cs: Budkov
+    en: Budkov

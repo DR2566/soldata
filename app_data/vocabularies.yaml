@@ -1,3 +1,7 @@
 instruments:
   pid-type: v-inst
   data-file: vocabularies/instruments.yaml
+
+observatories:
+  pid-type: v-obs
+  data-file: vocabularies/observatories.yaml

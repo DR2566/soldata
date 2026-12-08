@@ -1,0 +1,8 @@
+Wrote 1000 records to solset.jsonl
+  Observatory: {'spase://ASU/Observatory/Klet': 91, 'spase://ASU/Observatory/Pruhonice': 91, 'spase://ASU/Observatory/Upice': 91, 'spase://CUNI/Observatory/PanskaVes': 91, 'spase://FZU/Observatory/LomnickyStit': 91, 'spase://GFU/Observatory/Budkov': 90, 'spase://MUNI/Observatory/Brno': 91, 'spase://OND/Observatory/Ondrejov': 91, 'spase://SAV/Observatory/Hurbanovo': 91, 'spase://SAV/Observatory/SkalnatePleso': 91, 'spase://VSE/Observatory/Modra': 91}
+  Instrument: {'spase://OND/Instrument/Ondrejov/AIST': 91, 'spase://OND/Instrument/Ondrejov/D2M': 91, 'spase://OND/Instrument/Ondrejov/HASN': 91, 'spase://OND/Instrument/Ondrejov/HAWave': 91, 'spase://OND/Instrument/Ondrejov/MeteorRadar': 91, 'spase://OND/Instrument/Ondrejov/ORFEES': 91, 'spase://OND/Instrument/Ondrejov/PZT': 91, 'spase://OND/Instrument/Ondrejov/RS2000': 90, 'spase://OND/Instrument/Ondrejov/RS400': 91, 'spase://OND/Instrument/Ondrejov/RS800': 91, 'spase://OND/Instrument/Ondrejov/SAO': 91}
+  MeasurementType: {'ImageIntensity': 500, 'Spectrum': 500}
+  PhenomenonType: {'ActiveRegion': 500, 'SolarFlare': 500}
+  ProviderProcessingLevel: {'Level 0': 333, 'Level 1': 333, 'Level 2': 334}
+  Keyword: {'Detail': 500, 'Full Disc': 500}
+  wave: {('Frequency', 'Angstrom'): 250, ('Frequency', 'nm'): 250, ('Wavelength', 'GHz'): 250, ('Wavelength', 'MHz'): 250}

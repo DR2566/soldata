@@ -1,8 +1,31 @@
 # Definition of metadata for solset. Please do not add ccmm model here,
 # add the ccmm_preset instead.
 
-FileIndex:
+HelioprojectiveCartesianPoint:
   type: object
+  properties:
+    x:
+      type: int
+    y:
+      type: int
+
+FieldOfView:
+  type: object
+  properties:
+    bottom_left:
+      type: HelioprojectiveCartesianPoint
+      label:
+        en: Bottom left point
+        cs: Spodní levý bod
+    top_right:
+      type: HelioprojectiveCartesianPoint
+      label:
+        en: Top right point
+        cs: Pravý horní bod
+
+
+Snapshot:
+  type: nested
   properties:
     datetime:
       type: datetime
@@ -19,29 +42,29 @@ FileIndex:
       label:
         en: Preview URL
         cs: URL náhledu
-    bounding_box:
-      type: array
-      items:
-        type: double
+    field_of_view:
+      type: FieldOfView
       label:
-        en: Bounding box
-        cs: Ohraničující rámec
+        en: Field of view
+        cs: Výseč pozorování
 
-Unit:
+WavelengthUnit:
   type: keyword
   label:
     cs: Jednotka
     en: Unit
-  enum: [ "nm", "Angstrom", "MHz", "GHz" ]
+  enum: [ "MHz", "GHz" ]
+
+FrequencyUnit:
+  type: keyword
+  label:
+    cs: Jednotka
+    en: Unit
+  enum: [ "nm", "Angstrom" ]
 
 WavelengthRange:
   type: object
   properties:
-    WaveQuantity:
-      type: keyword
-      label:
-        en: Wave quantity
-        cs: Vlnová veličina
     Low:
       type: double
       label:
@@ -53,7 +76,7 @@ WavelengthRange:
         en: Maximum wavelength
         cs: Maximální vlnová délka
     Units:
-      type: Unit
+      type: WavelengthUnit
       label:
         en: Wavelength units
         cs: Jednotky vlnové délky
@@ -61,11 +84,6 @@ WavelengthRange:
 FrequencyRange:
   type: object
   properties:
-    WaveQuantity:
-      type: keyword
-      label:
-        en: Wave quantity
-        cs: Vlnová veličina
     Low:
       type: double
       label:
@@ -77,7 +95,7 @@ FrequencyRange:
         en: Maximum frequency
         cs: Maximální frekvence
     Units:
-      type: Unit
+      type: FrequencyUnit
       label:
         en: Frequency units
         cs: Jednotky frekvence
@@ -92,11 +110,21 @@ SpaseWave:
     - discriminator: Frequency
       type: object
       properties:
+        WaveQuantity:
+          type: keyword
+          label:
+            en: Wave quantity
+            cs: Vlnová veličina
         FrequencyRange:
           type: FrequencyRange
     - discriminator: Wavelength
       type: object
       properties:
+        WaveQuantity:
+          type: keyword
+          label:
+            en: Wave quantity
+            cs: Vlnová veličina
         WavelengthRange:
           type: WavelengthRange
 
@@ -112,12 +140,12 @@ SpaseParameter:
 Spase:
   type: object
   properties:
-    ObservatoryID:
-      type: keyword
+    Observatory:
+      type: vocabulary
+      vocabulary-type: observatories
       label:
         en: Observatory ID
         cs: ID observatoře
-      enum: [ "spase://OND/Observatory/Ondrejov" ]
     MeasurementType:
       type: keyword
       label:
@@ -135,7 +163,7 @@ Spase:
       label:
         en: Phenomenon type
         cs: Typ jevu
-      enum: ["SolarFlare", "ActiveRegion"]
+      enum: [ "SolarFlare", "ActiveRegion" ]
     ProviderProcessingLevel:
       type: keyword
       label:
@@ -147,7 +175,7 @@ Spase:
       label:
         en: Keyword
         cs: Klíčové slovo
-      enum: ["Full Disc", "Detail"]
+      enum: [ "Full Disc", "Detail" ]
     Parameter:
       type: SpaseParameter
       label:
@@ -185,16 +213,16 @@ Metadata:
         en: Number of files
         cs: Počet souborů
 
-    total_size_mb:
-      type: double
+    total_size:
+      type: long
       label:
-        en: Total size (MB)
-        cs: Celková velikost (MB)
+        en: Total size (B)
+        cs: Celková velikost (B)
 
-    file_index:
+    snapshots:
       type: array
       items:
-        type: FileIndex
+        type: Snapshot
       label:
         en: File Indices
         cs: Snímky
