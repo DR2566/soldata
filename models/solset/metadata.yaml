@@ -53,14 +53,14 @@ WavelengthUnit:
   label:
     cs: Jednotka
     en: Unit
-  enum: [ "MHz", "GHz" ]
+  enum: [ "nm", "Angstrom" ]
 
 FrequencyUnit:
   type: keyword
   label:
     cs: Jednotka
     en: Unit
-  enum: [ "nm", "Angstrom" ]
+  enum: [ "MHz", "GHz" ]
 
 WavelengthRange:
   type: object

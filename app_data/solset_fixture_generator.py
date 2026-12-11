@@ -61,11 +61,9 @@ PHENOMENON_TYPES = ["SolarFlare", "ActiveRegion"]
 PROCESSING_LEVELS = ["Level 0", "Level 1", "Level 2"]
 KEYWORDS = ["Full Disc", "Detail"]
 
-# NOTE: copied exactly as defined in metadata.yaml. In that file the unit enums
-# look swapped (WavelengthUnit = MHz/GHz, FrequencyUnit = nm/Angstrom). If you
-# fix the schema, swap these two lists.
-WAVELENGTH_UNITS = ["MHz", "GHz"]  # WavelengthUnit -> used by WavelengthRange
-FREQUENCY_UNITS = ["nm", "Angstrom"]  # FrequencyUnit  -> used by FrequencyRange
+# Must match the WavelengthUnit / FrequencyUnit enums in metadata.yaml.
+WAVELENGTH_UNITS = ["nm", "Angstrom"]  # WavelengthUnit -> used by WavelengthRange
+FREQUENCY_UNITS = ["MHz", "GHz"]  # FrequencyUnit  -> used by FrequencyRange
 
 # SpaseWave is polymorphic (discriminator WaveQuantity): (variant, unit) pairs
 WAVE_VARIANTS = ([("Wavelength", u) for u in WAVELENGTH_UNITS]

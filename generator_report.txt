@@ -1,0 +1,8 @@
+Wrote 365 records to app_data/solset.jsonl
+  Observatory: {'spase://ASU/Observatory/Klet': 33, 'spase://ASU/Observatory/Pruhonice': 33, 'spase://ASU/Observatory/Upice': 33, 'spase://CUNI/Observatory/PanskaVes': 34, 'spase://FZU/Observatory/LomnickyStit': 33, 'spase://GFU/Observatory/Budkov': 33, 'spase://MUNI/Observatory/Brno': 33, 'spase://OND/Observatory/Ondrejov': 33, 'spase://SAV/Observatory/Hurbanovo': 33, 'spase://SAV/Observatory/SkalnatePleso': 33, 'spase://VSE/Observatory/Modra': 34}
+  Instrument: {'spase://OND/Instrument/Ondrejov/AIST': 33, 'spase://OND/Instrument/Ondrejov/D2M': 33, 'spase://OND/Instrument/Ondrejov/HASN': 34, 'spase://OND/Instrument/Ondrejov/HAWave': 33, 'spase://OND/Instrument/Ondrejov/MeteorRadar': 33, 'spase://OND/Instrument/Ondrejov/ORFEES': 33, 'spase://OND/Instrument/Ondrejov/PZT': 33, 'spase://OND/Instrument/Ondrejov/RS2000': 33, 'spase://OND/Instrument/Ondrejov/RS400': 33, 'spase://OND/Instrument/Ondrejov/RS800': 34, 'spase://OND/Instrument/Ondrejov/SAO': 33}
+  MeasurementType: {'ImageIntensity': 183, 'Spectrum': 182}
+  PhenomenonType: {'ActiveRegion': 183, 'SolarFlare': 182}
+  ProviderProcessingLevel: {'Level 0': 121, 'Level 1': 122, 'Level 2': 122}
+  Keyword: {'Detail': 182, 'Full Disc': 183}
+  wave: {('Frequency', 'GHz'): 91, ('Frequency', 'MHz'): 92, ('Wavelength', 'Angstrom'): 91, ('Wavelength', 'nm'): 91}
