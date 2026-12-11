@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Generate JSONL seed fixtures for the `solset` model.
 
@@ -13,7 +12,7 @@ independently (seeded), so the spread is even but values are not correlated.
 
 Usage
 -----
-    python generate_solset_fixtures.py -n 1000 -s 5 -o solset.jsonl
+    python solset_fixture_generator.py -n 1000 -s 1000 -o solset.jsonl
 """
 import argparse
 import json
@@ -65,7 +64,7 @@ KEYWORDS = ["Full Disc", "Detail"]
 # NOTE: copied exactly as defined in metadata.yaml. In that file the unit enums
 # look swapped (WavelengthUnit = MHz/GHz, FrequencyUnit = nm/Angstrom). If you
 # fix the schema, swap these two lists.
-WAVELENGTH_UNITS = ["MHz", "GHz"]   # WavelengthUnit -> used by WavelengthRange
+WAVELENGTH_UNITS = ["MHz", "GHz"]  # WavelengthUnit -> used by WavelengthRange
 FREQUENCY_UNITS = ["nm", "Angstrom"]  # FrequencyUnit  -> used by FrequencyRange
 
 # SpaseWave is polymorphic (discriminator WaveQuantity): (variant, unit) pairs
@@ -184,6 +183,14 @@ def make_record(rec_no, picks, n_snapshots, rng, vocab_as_string):
     }
     return {"metadata": metadata, "files": {"enabled": False}}
 
+def make_report(args, out, columns):
+    output = []
+    output.append(f"Wrote {args.count} records to {out}")
+    for name, col in columns.items():
+        output.append(f"  {name}: {dict(sorted(Counter(col).items(), key=str))}")
+
+    with open("generator_report.txt", "w") as log_file:
+        log_file.write("\n".join(output))
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -223,9 +230,8 @@ def main():
             rec = make_record(i + 1, picks, args.snapshots, rng, args.vocab_as_string)
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    print(f"Wrote {args.count} records to {out}", file=sys.stderr)
-    for name, col in columns.items():
-        print(f"  {name}: {dict(sorted(Counter(col).items(), key=str))}", file=sys.stderr)
+
+    make_report(args, out, columns)
 
 
 if __name__ == "__main__":

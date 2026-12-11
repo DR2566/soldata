@@ -1,5 +1,6 @@
 
 app_data/solset.jsonl
+app_data/generator_report.txt
 
 #
 # Python gitignore
