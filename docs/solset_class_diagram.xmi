@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+<uml:Model xmi:type="uml:Model" xmi:id="model" name="SoldataModel">
+<packagedElement xmi:type="uml:Package" xmi:id="pkg" name="solset">
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_String" name="String"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_Integer" name="Integer"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_Long" name="Long"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_Double" name="Double"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_DateTime" name="DateTime"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_URL" name="URL"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_MultilingualString" name="MultilingualString"/>
+<packagedElement xmi:type="uml:PrimitiveType" xmi:id="t_EDTFDate" name="EDTFDate"/>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_MeasurementType" name="MeasurementType">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_MeasurementType_0" name="ImageIntensity"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_MeasurementType_1" name="Spectrum"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_PhenomenonType" name="PhenomenonType">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_PhenomenonType_0" name="SolarFlare"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_PhenomenonType_1" name="ActiveRegion"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_ProviderProcessingLevel" name="ProviderProcessingLevel">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_ProviderProcessingLevel_0" name="Level 0"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_ProviderProcessingLevel_1" name="Level 1"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_ProviderProcessingLevel_2" name="Level 2"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_Keyword" name="Keyword">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_Keyword_0" name="Full Disc"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_Keyword_1" name="Detail"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_WavelengthUnit" name="WavelengthUnit">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_WavelengthUnit_0" name="nm"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_WavelengthUnit_1" name="Angstrom"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_FrequencyUnit" name="FrequencyUnit">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_FrequencyUnit_0" name="MHz"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_FrequencyUnit_1" name="GHz"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_PersonOrOrgType" name="PersonOrOrgType">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_PersonOrOrgType_0" name="personal"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_PersonOrOrgType_1" name="organizational"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Enumeration" xmi:id="t_InstrumentType" name="InstrumentType">
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_InstrumentType_0" name="Imager"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_InstrumentType_1" name="RadioReceiver"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_InstrumentType_2" name="Spectrograph"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_InstrumentType_3" name="Radar"/>
+<ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="l_InstrumentType_4" name="Astrometric"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Solset" name="Solset">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Solset_preview_movie" name="preview_movie" visibility="private" type="t_URL"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Solset_preview_movie_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Solset_preview_movie_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Solset_file_count" name="file_count" visibility="private" type="t_Integer"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Solset_file_count_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Solset_file_count_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Solset_total_size" name="total_size" visibility="private" type="t_Long"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Solset_total_size_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Solset_total_size_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_3" name="spase" visibility="private" type="c_Spase" association="as_3" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_3_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_3_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_4" name="snapshots" visibility="private" type="c_Snapshot" association="as_4" aggregation="composite" isOrdered="true"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_4_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_4_up" value="*"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Snapshot" name="Snapshot">
+<generalization xmi:type="uml:Generalization" xmi:id="g_Snapshot" general="c_CCMM"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Snapshot_datetime" name="datetime" visibility="private" type="t_DateTime"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Snapshot_datetime_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Snapshot_datetime_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Snapshot_data_url" name="data_url" visibility="private" type="t_URL"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Snapshot_data_url_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Snapshot_data_url_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Snapshot_preview_url" name="preview_url" visibility="private" type="t_URL"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Snapshot_preview_url_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Snapshot_preview_url_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_5" name="field_of_view" visibility="private" type="c_FieldOfView" association="as_5" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_5_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_5_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_FieldOfView" name="FieldOfView">
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_6" name="bottom_left" visibility="private" type="c_HelioprojectiveCartesianPoint" association="as_6" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_6_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_6_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_7" name="top_right" visibility="private" type="c_HelioprojectiveCartesianPoint" association="as_7" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_7_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_7_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_HelioprojectiveCartesianPoint" name="HelioprojectiveCartesianPoint">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_HelioprojectiveCartesianPoint_x" name="x" visibility="private" type="t_Integer"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_HelioprojectiveCartesianPoint_x_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_HelioprojectiveCartesianPoint_x_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_HelioprojectiveCartesianPoint_y" name="y" visibility="private" type="t_Integer"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_HelioprojectiveCartesianPoint_y_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_HelioprojectiveCartesianPoint_y_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Spase" name="Spase">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Spase_MeasurementType" name="MeasurementType" visibility="private" type="t_MeasurementType"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Spase_MeasurementType_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Spase_MeasurementType_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Spase_PhenomenonType" name="PhenomenonType" visibility="private" type="t_PhenomenonType"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Spase_PhenomenonType_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Spase_PhenomenonType_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Spase_ProviderProcessingLevel" name="ProviderProcessingLevel" visibility="private" type="t_ProviderProcessingLevel"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Spase_ProviderProcessingLevel_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Spase_ProviderProcessingLevel_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Spase_Keyword" name="Keyword" visibility="private" type="t_Keyword"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Spase_Keyword_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Spase_Keyword_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Spase_StartDate" name="StartDate" visibility="private" type="t_DateTime"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Spase_StartDate_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Spase_StartDate_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Spase_StopDate" name="StopDate" visibility="private" type="t_DateTime"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Spase_StopDate_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Spase_StopDate_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_8" name="Observatory" visibility="private" type="c_Observatory" association="as_8"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_8_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_8_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_9" name="Instrument" visibility="private" type="c_Instrument" association="as_9"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_9_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_9_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_10" name="Parameter" visibility="private" type="c_SpaseParameter" association="as_10" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_10_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_10_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_SpaseParameter" name="SpaseParameter">
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_11" name="Wave" visibility="private" type="c_SpaseWave" association="as_11" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_11_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_11_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_SpaseWave" name="SpaseWave" isAbstract="true">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_SpaseWave_WaveQuantity" name="WaveQuantity" visibility="private" type="t_String"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_SpaseWave_WaveQuantity_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_SpaseWave_WaveQuantity_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_FrequencyWave" name="FrequencyWave">
+<generalization xmi:type="uml:Generalization" xmi:id="g_FrequencyWave" general="c_SpaseWave"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_12" name="FrequencyRange" visibility="private" type="c_FrequencyRange" association="as_12" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_12_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_12_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_WavelengthWave" name="WavelengthWave">
+<generalization xmi:type="uml:Generalization" xmi:id="g_WavelengthWave" general="c_SpaseWave"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_13" name="WavelengthRange" visibility="private" type="c_WavelengthRange" association="as_13" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_13_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_13_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_FrequencyRange" name="FrequencyRange">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_FrequencyRange_Low" name="Low" visibility="private" type="t_Double"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_FrequencyRange_Low_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_FrequencyRange_Low_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_FrequencyRange_High" name="High" visibility="private" type="t_Double"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_FrequencyRange_High_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_FrequencyRange_High_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_FrequencyRange_Units" name="Units" visibility="private" type="t_FrequencyUnit"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_FrequencyRange_Units_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_FrequencyRange_Units_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_WavelengthRange" name="WavelengthRange">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_WavelengthRange_Low" name="Low" visibility="private" type="t_Double"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_WavelengthRange_Low_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_WavelengthRange_Low_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_WavelengthRange_High" name="High" visibility="private" type="t_Double"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_WavelengthRange_High_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_WavelengthRange_High_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_WavelengthRange_Units" name="Units" visibility="private" type="t_WavelengthUnit"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_WavelengthRange_Units_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_WavelengthRange_Units_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_CCMM" name="CCMM" isAbstract="true">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_CCMM_title" name="title" visibility="private" type="t_String"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_CCMM_title_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_CCMM_title_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_CCMM_publication_date" name="publication_date" visibility="private" type="t_EDTFDate"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_CCMM_publication_date_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_CCMM_publication_date_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_0" name="creators" visibility="private" type="c_Creator" association="as_0" aggregation="composite" isOrdered="true"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_0_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_0_up" value="*"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_2" name="resource_type" visibility="private" type="c_ResourceType" association="as_2"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_2_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_2_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Creator" name="Creator">
+<ownedAttribute xmi:type="uml:Property" xmi:id="end_1" name="person_or_org" visibility="private" type="c_PersonOrOrganization" association="as_1" aggregation="composite"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="end_1_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="end_1_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_PersonOrOrganization" name="PersonOrOrganization">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_PersonOrOrganization_type" name="type" visibility="private" type="t_PersonOrOrgType"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_PersonOrOrganization_type_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_PersonOrOrganization_type_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_PersonOrOrganization_name" name="name" visibility="private" type="t_String"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_PersonOrOrganization_name_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_PersonOrOrganization_name_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_PersonOrOrganization_given_name" name="given_name" visibility="private" type="t_String"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_PersonOrOrganization_given_name_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_PersonOrOrganization_given_name_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_PersonOrOrganization_family_name" name="family_name" visibility="private" type="t_String"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_PersonOrOrganization_family_name_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_PersonOrOrganization_family_name_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Vocabulary" name="Vocabulary" isAbstract="true">
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Vocabulary_id" name="id" visibility="private" type="t_String"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Vocabulary_id_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Vocabulary_id_up" value="1"/></ownedAttribute>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Vocabulary_title" name="title" visibility="private" type="t_MultilingualString"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Vocabulary_title_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Vocabulary_title_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_ResourceType" name="ResourceType">
+<generalization xmi:type="uml:Generalization" xmi:id="g_ResourceType" general="c_Vocabulary"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Observatory" name="Observatory">
+<generalization xmi:type="uml:Generalization" xmi:id="g_Observatory" general="c_Vocabulary"/>
+</packagedElement>
+<packagedElement xmi:type="uml:Class" xmi:id="c_Instrument" name="Instrument">
+<generalization xmi:type="uml:Generalization" xmi:id="g_Instrument" general="c_Vocabulary"/>
+<ownedAttribute xmi:type="uml:Property" xmi:id="a_Instrument_type" name="type" visibility="private" type="t_InstrumentType"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="a_Instrument_type_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a_Instrument_type_up" value="1"/></ownedAttribute>
+</packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_0" memberEnd="end_0 back_0"><ownedEnd xmi:type="uml:Property" xmi:id="back_0" type="c_CCMM" association="as_0"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_0_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_0_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_1" memberEnd="end_1 back_1"><ownedEnd xmi:type="uml:Property" xmi:id="back_1" type="c_Creator" association="as_1"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_1_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_1_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_2" memberEnd="end_2 back_2"><ownedEnd xmi:type="uml:Property" xmi:id="back_2" type="c_CCMM" association="as_2"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_2_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_2_up" value="*"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_3" memberEnd="end_3 back_3"><ownedEnd xmi:type="uml:Property" xmi:id="back_3" type="c_Solset" association="as_3"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_3_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_3_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_4" memberEnd="end_4 back_4"><ownedEnd xmi:type="uml:Property" xmi:id="back_4" type="c_Solset" association="as_4"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_4_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_4_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_5" memberEnd="end_5 back_5"><ownedEnd xmi:type="uml:Property" xmi:id="back_5" type="c_Snapshot" association="as_5"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_5_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_5_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_6" memberEnd="end_6 back_6"><ownedEnd xmi:type="uml:Property" xmi:id="back_6" type="c_FieldOfView" association="as_6"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_6_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_6_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_7" memberEnd="end_7 back_7"><ownedEnd xmi:type="uml:Property" xmi:id="back_7" type="c_FieldOfView" association="as_7"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_7_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_7_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_8" memberEnd="end_8 back_8"><ownedEnd xmi:type="uml:Property" xmi:id="back_8" type="c_Spase" association="as_8"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_8_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_8_up" value="*"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_9" memberEnd="end_9 back_9"><ownedEnd xmi:type="uml:Property" xmi:id="back_9" type="c_Spase" association="as_9"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_9_lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_9_up" value="*"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_10" memberEnd="end_10 back_10"><ownedEnd xmi:type="uml:Property" xmi:id="back_10" type="c_Spase" association="as_10"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_10_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_10_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_11" memberEnd="end_11 back_11"><ownedEnd xmi:type="uml:Property" xmi:id="back_11" type="c_SpaseParameter" association="as_11"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_11_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_11_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_12" memberEnd="end_12 back_12"><ownedEnd xmi:type="uml:Property" xmi:id="back_12" type="c_FrequencyWave" association="as_12"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_12_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_12_up" value="1"/></ownedEnd></packagedElement>
+<packagedElement xmi:type="uml:Association" xmi:id="as_13" memberEnd="end_13 back_13"><ownedEnd xmi:type="uml:Property" xmi:id="back_13" type="c_WavelengthWave" association="as_13"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="back_13_lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="back_13_up" value="1"/></ownedEnd></packagedElement>
+</packagedElement>
+</uml:Model>
+</xmi:XMI>

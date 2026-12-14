@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="cz.cesnet.soldata.classdiagram" name="Soldata class diagram"
+        description="Creates the Soldata data model class diagram from solset_class_diagram.xmi"
+        provider="soldata" class="soldata.SoldataPlugin">
+  <runtime>
+    <library path="classes" relativePath="true"/>
+  </runtime>
+  <actionSets>
+    <actionSet id="soldata.actions">
+      <action id="soldata.build" actionType="generalAction" label="Soldata class diagram"
+              tooltip="Create the Soldata class diagram" menuPath="Tools/#">
+        <actionController class="soldata.SoldataPlugin"/>
+      </action>
+    </actionSet>
+  </actionSets>
+</plugin>
