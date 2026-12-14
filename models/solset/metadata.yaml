@@ -5,9 +5,9 @@ HelioprojectiveCartesianPoint:
   type: object
   properties:
     x:
-      type: int
+      type: float
     y:
-      type: int
+      type: float
 
 FieldOfView:
   type: object

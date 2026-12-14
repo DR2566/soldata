@@ -114,9 +114,9 @@ def make_snapshots(rec_no, n, start, stop, rng):
     snapshots, total = [], 0
     for j in range(n):
         dt = start if n == 1 else start + (stop - start) * j / (n - 1)
-        # helioprojective Cartesian coordinates (integers, arcsec-like)
-        x1, y1 = rng.randint(-1200, 1000), rng.randint(-1200, 1000)
-        x2, y2 = rng.randint(x1 + 100, 1200), rng.randint(y1 + 100, 1200)
+        # helioprojective Cartesian coordinates (floats, arcsec)
+        x1, y1 = (round(rng.uniform(-1200, 1000), 2) for _ in range(2))
+        x2, y2 = (round(rng.uniform(low + 100, 1200), 2) for low in (x1, y1))
         base = f"https://example.com/data/solset-{rec_no:06d}"
         snapshots.append({
             "datetime": fmt(dt),
@@ -163,10 +163,7 @@ def make_record(rec_no, picks, n_snapshots, rng, vocab_as_string):
         "publication_date": stop.strftime("%Y-%m-%d"),
         "version": CCMM_VERSION,
         "title": f"Solar observations dataset {rec_no}",
-        "description": {
-            "en": "Daily granularity solar images from Ondřejov observatory.",
-            "cs": "Solární snímky s denní granularitou z observatoře Ondřejov.",
-        },
+        "description": "Daily granularity solar images from Ondřejov observatory.",
         "publisher": CCMM_PUBLISHER,
         "creators": [{
             "person_or_org": {
