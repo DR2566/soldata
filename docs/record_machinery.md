@@ -124,9 +124,9 @@ classDiagram
     RecordMetadataBase <|-- RDMRecordMetadata
     RecordMetadataBase <|-- RDMDraftMetadata
     RecordMetadataBase <|-- RDMParentMetadata
-    RDMRecord ..> RDMRecordMetadata : model_cls
-    RDMDraft ..> RDMDraftMetadata : model_cls
-    RDMParent ..> RDMParentMetadata : model_cls
+    RDMRecord --> RDMRecordMetadata : model_cls
+    RDMDraft --> RDMDraftMetadata : model_cls
+    RDMParent --> RDMParentMetadata : model_cls
 ```
 
 `RDMDraftMetadata` actually inherits from `DraftMetadataBase`, a subclass of `RecordMetadataBase`.
@@ -204,6 +204,7 @@ sequenceDiagram
     participant C as Client
     participant R as Resource
     participant S as Service
+    participant U as UnitOfWork
     participant D as Record / Draft
     participant DB as PostgreSQL
     participant OS as OpenSearch
@@ -211,38 +212,62 @@ sequenceDiagram
     Note over C,OS: Create a draft
     C->>R: POST /api/solset
     R->>S: create(identity, data)
+    Note right of S: @unit_of_work creates the UoW
     S->>S: check permission, schema.load(data)
     S->>D: draft_cls.create({})
     S->>S: run_components("create")
-    S->>D: commit()
-    D->>DB: INSERT draft and parent
-    S->>OS: index, after the DB commit
+    S->>U: register(RecordCommitOp(draft))
+    U->>D: commit() (on_register)
+    D->>DB: INSERT draft row, not yet committed
+    S-->>R: result item
+    Note right of S: leaving the method calls uow.commit()
+    U->>DB: COMMIT
+    U->>OS: index draft (on_commit)
+    R-->>C: 201 + JSON
 
     Note over C,OS: Publish
     C->>R: POST /api/solset/ID/draft/actions/publish
     R->>S: publish(identity, id)
     S->>D: draft_cls.pid.resolve(id)
-    S->>S: validate draft strictly
+    S->>S: check permission, validate draft strictly
     S->>D: record_cls.publish(draft)
+    D->>DB: create record row, same UUID, not yet committed
     S->>S: run_components("publish")
-    D->>DB: write record, soft-delete draft
-    S->>OS: index record, remove draft
+    S->>U: register(RecordCommitOp(record))
+    U->>D: record.commit() (on_register)
+    S->>U: register(RecordDeleteOp(draft))
+    U->>D: draft.delete() (on_register, soft delete)
+    S-->>R: result item
+    Note right of S: leaving the method calls uow.commit()
+    U->>DB: COMMIT
+    U->>OS: index record (on_commit)
+    U->>OS: delete draft from index (on_commit)
+    R-->>C: 202 + JSON
 
     Note over C,OS: Read one record
     C->>R: GET /api/solset/ID
     R->>S: read(identity, id)
     S->>D: record_cls.pid.resolve(id)
-    D->>DB: SELECT by PID, then by UUID
-    S->>S: check permission, schema.dump, add links
+    D->>DB: SELECT PID, then record by UUID
+    S->>S: check permission, run read components
+    S->>S: result_item, dumped with schema + links on to_dict()
+    R-->>C: 200 + JSON
 
     Note over C,OS: Search
     C->>R: GET /api/solset?q=...
     R->>S: search(identity, params)
     S->>OS: query
-    OS-->>S: hits, turned into records with loads()
+    OS-->>S: hits
+    S->>S: hits loaded with record_cls.loads(), dumped with schema
+    R-->>C: 200 + JSON
 ```
 
-Writes are grouped by a **unit of work** (`@unit_of_work()`): database commit first, then indexing.
+The service never writes to Postgres or OpenSearch itself. It **registers operations** on a unit of work (`invenio_db/uow.py`, `UnitOfWork.register`):
+
+- `register()` calls `op.on_register()` immediately. `RecordCommitOp` calls `record.commit()` here, and `RecordDeleteOp` calls `record.delete()`. These only flush into the open transaction.
+- When the `@unit_of_work()` method returns, `uow.commit()` runs `db.session.commit()`, then every op's `on_commit()`. This is where `RecordCommitOp` indexes into OpenSearch and `RecordDeleteOp` removes from the index.
+
+The order is database first, then search, so a failed transaction never reaches the index. The classes are in `invenio_records_resources/services/uow.py`.
 
 ## 5. The same thing for solset
 
@@ -278,6 +303,6 @@ All paths are under `.venv/lib/python3.14/site-packages/`.
 5. `invenio_drafts_resources/services/records/service.py`: `publish`, `edit`, `new_version`
 6. `invenio_drafts_resources/records/api.py`: what `publish` does to the data
 7. `invenio_rdm_records/records/api.py`: the RDM fields
-8. `invenio_records_resources/services/uow.py`: commit and indexing order
+8. `invenio_db/uow.py` and `invenio_records_resources/services/uow.py`: commit and indexing order
 
 A good first exercise: set a `breakpoint()` in `read()` in step 4, request one solset record and step through it. Edits in `.venv` are lost on reinstall, so remove them afterwards.
