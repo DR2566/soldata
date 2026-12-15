@@ -403,3 +403,4 @@ ty.toml
 .nrp
 .claude
 .runner*
+docs/*.vpp.bak_*
