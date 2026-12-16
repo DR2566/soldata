@@ -28,11 +28,11 @@ class NoSnapshotsUpdateDraftMixin:
         metadata = data.get("metadata")
         if isinstance(metadata, dict) and "snapshots" not in metadata:
             draft = self.draft_cls.pid.resolve(id_, registered_only=False)
-            stored = (draft.get("metadata") or {}).get("snapshots")
-            if stored is not None:
+            stored_snapshots = (draft.get("metadata") or {}).get("snapshots")
+            if stored_snapshots is not None:
                 data = {
                     **data,
-                    "metadata": {**metadata, "snapshots": copy.deepcopy(stored)},
+                    "metadata": {**metadata, "snapshots": copy.deepcopy(stored_snapshots)},
                 }
         return strip_snapshots(
             super().update_draft(identity, id_, data, *args, **kwargs)

@@ -21,7 +21,7 @@ settings, so ``model.py`` excludes ``metadata.snapshots`` from the index
 
 Why snapshots are left out: a record can have thousands of snapshots, so the
 JSON grows linearly with them. At 9999 snapshots one record is about 2.7 MB and
-takes about 320 ms to read warm (see ``benchmarks/solset_read/summary.md``).
+takes about 320 ms to read warm (see ``butler/data/bench/365/summary.md``).
 """
 
 from __future__ import annotations

@@ -12,12 +12,10 @@ independently (seeded), so the spread is even but values are not correlated.
 
 Usage
 -----
-    python solset_fixture_generator.py -n 1000 -s 1000 -o solset.jsonl
+    butler fixture generate -r 1000 -s 1000
 """
-import argparse
 import json
 import random
-import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -178,56 +176,42 @@ def make_record(rec_no, picks, n_snapshots, rng, vocab_as_string):
     }
     return {"metadata": metadata, "files": {"enabled": False}}
 
-def make_report(args, out, columns):
-    output = []
-    output.append(f"Wrote {args.count} records to {out}")
-    for name, col in columns.items():
-        output.append(f"  {name}: {dict(sorted(Counter(col).items(), key=str))}")
+def generate(records: int, snapshots: int, out: Path, seed: int = 42,
+             vocab_as_string: bool = False) -> dict[str, dict]:
+    """Write `records` records with `snapshots` snapshots each to `out` (JSONL).
 
-    with open("generator_report.txt", "w") as log_file:
-        log_file.write("\n".join(output))
+    A distribution report is written next to the output as generator_report.txt.
+    Returns the per-field value counts.
+    """
+    if records < 1:
+        raise ValueError("records must be >= 1")
+    if snapshots < 0:
+        raise ValueError("snapshots must be >= 0")
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("-n", "--count", type=int, required=True, help="number of records")
-    ap.add_argument("-s", "--snapshots", type=int, required=True,
-                    help="number of items in the snapshots array of every record")
-    ap.add_argument("-o", "--output", default="solset.jsonl", help="output .jsonl file")
-    ap.add_argument("--seed", type=int, default=42, help="random seed (reproducible output)")
-    ap.add_argument("--vocab-as-string", action="store_true",
-                    help='write Observatory/Instrument as plain strings instead of {"id": ...}')
-    args = ap.parse_args()
-
-    if args.count < 1:
-        sys.exit("--count must be >= 1")
-    if args.snapshots < 0:
-        sys.exit("--snapshots must be >= 0")
-
-    rng = random.Random(args.seed)
+    rng = random.Random(seed)
 
     # One balanced, independently shuffled column per enum / vocabulary field
     columns = {
-        "Observatory": balanced(OBSERVATORIES, args.count, rng),
-        "Instrument": balanced(INSTRUMENTS, args.count, rng),
-        "MeasurementType": balanced(MEASUREMENT_TYPES, args.count, rng),
-        "PhenomenonType": balanced(PHENOMENON_TYPES, args.count, rng),
-        "ProviderProcessingLevel": balanced(PROCESSING_LEVELS, args.count, rng),
-        "Keyword": balanced(KEYWORDS, args.count, rng),
-        "wave": balanced(WAVE_VARIANTS, args.count, rng),
+        "Observatory": balanced(OBSERVATORIES, records, rng),
+        "Instrument": balanced(INSTRUMENTS, records, rng),
+        "MeasurementType": balanced(MEASUREMENT_TYPES, records, rng),
+        "PhenomenonType": balanced(PHENOMENON_TYPES, records, rng),
+        "ProviderProcessingLevel": balanced(PROCESSING_LEVELS, records, rng),
+        "Keyword": balanced(KEYWORDS, records, rng),
+        "wave": balanced(WAVE_VARIANTS, records, rng),
     }
 
-    out = Path(args.output)
+    out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as fh:
-        for i in range(args.count):
+        for i in range(records):
             picks = {name: col[i] for name, col in columns.items()}
-            rec = make_record(i + 1, picks, args.snapshots, rng, args.vocab_as_string)
+            rec = make_record(i + 1, picks, snapshots, rng, vocab_as_string)
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-
-    make_report(args, out, columns)
-
-
-if __name__ == "__main__":
-    main()
+    counts = {name: dict(sorted(Counter(col).items(), key=str))
+              for name, col in columns.items()}
+    lines = [f"Wrote {records} records to {out}"]
+    lines += [f"  {name}: {c}" for name, c in counts.items()]
+    (out.parent / "generator_report.txt").write_text("\n".join(lines) + "\n")
+    return counts

@@ -1,10 +1,10 @@
-# solset read performance
+# solset read performance: 365 records
 
-cold = try #1; warm = tries #2..5. Times are curl `time_total` in ms.
+cold = try #1; warm = the remaining tries. Times are request durations in ms.
 
-### GET /api/solset/<pid> (one record, 5 fetches in a row per size)
+### GET /api/solset/<pid> (one record per snapshots length, consecutive fetches)
 
-| snapshots | MB/response | cold median ms | warm median ms | warm min ms | warm max ms | all median ms | errors |
+| snapshots | MB/response | cold ms | warm median ms | warm min ms | warm max ms | all median ms | errors |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 1000 | 0.28 | 148 | 70 | 69 | 78 | 70 | 0 |
 | 2000 | 0.55 | 178 | 95 | 91 | 99 | 97 | 0 |
@@ -13,7 +13,7 @@ cold = try #1; warm = tries #2..5. Times are curl `time_total` in ms.
 | 5000 | 1.36 | 220 | 189 | 187 | 193 | 190 | 0 |
 | 6000 | 1.64 | 256 | 206 | 205 | 209 | 206 | 0 |
 | 7000 | 1.91 | 269 | 237 | 233 | 240 | 238 | 0 |
-| 8000 | 2.18 | 299 | 280 | 260 | 547 | 283 | 0 |
+| 8000 | 2.27 | 383 | 294 | 293 | 297 | 295 | 0 |
 | 9000 | 2.45 | 343 | 296 | 294 | 302 | 298 | 0 |
 | 9999 | 2.72 | 369 | 323 | 322 | 328 | 324 | 0 |
 

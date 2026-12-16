@@ -17,7 +17,7 @@ come from the CESNET GitLab package index, which `run.sh` configures for you.
 
 ```bash
 # 1. generate the sample records (app_data/solset.jsonl is not in git)
-python3 app_data/solset_fixture_generator.py -n 100 -s 100 -o app_data/solset.jsonl
+./butler.sh fixture generate -r 100 -s 100
 
 # 2. install, create the services and database, load vocabularies and records
 ./run.sh reset          # asks for "yes"
@@ -47,37 +47,36 @@ Local ports and credentials are in the `variables` file.
 (files in `app_data/vocabularies/`, IDs in the `spase://` form). The general vocabularies (resource types, languages,
 licenses and so on) come from the `ccmm-invenio` package.
 
-### Fixture generator
+### Butler
 
-`app_data/solset_fixture_generator.py` writes records in JSON Lines, one record per line.
-
-```bash
-python3 app_data/solset_fixture_generator.py -n <records> -s <snapshots per record> -o app_data/solset.jsonl
-```
-
-| Option | Meaning | Default |
-|---|---|---|
-| `-n`, `--count` | number of records | required |
-| `-s`, `--snapshots` | number of snapshots in every record | required |
-| `-o`, `--output` | output file; it must be `app_data/solset.jsonl` to be loaded | `solset.jsonl` |
-| `--seed` | random seed, for reproducible output | `42` |
-| `--vocab-as-string` | write observatory and instrument as strings instead of `{"id": ...}` | off |
-
-Enum and vocabulary values are spread evenly over the records. The script also writes a summary to
-`generator_report.txt` in the current folder. The observatory and instrument IDs are listed in the script and must
-match `app_data/vocabularies/*.yaml`.
-
-### Reload records without a reset
-
-With the services running (`./run.sh run` in another terminal):
+`butler` is a small CLI in the `butler/` package. After `./run.sh install` it is available as `.venv/bin/butler`;
+`./butler.sh` works even before that.
 
 ```bash
-./refresh_solset.sh --dry-run   # show how many records exist
-./refresh_solset.sh             # delete all solset records and load app_data/solset.jsonl again
+butler fixture generate -r <records> -s <snapshots per record>   # write app_data/solset.jsonl
+butler fixture rebuild                                           # delete all solset records, load the fixture, wait for indexing
+butler fixture rebuild -r 100 -s 100                             # generate a new fixture first
+butler fixture rebuild --dry-run                                 # only count the existing records
+butler bench                                                     # read benchmark, default sizes, cached ones skipped
+butler bench -r 1000 -s 1000                                     # measure (and refresh the cache for) this combination
+butler bench -r 1000 -s 500,1000,2000                            # several snapshots lengths for one records count
 ```
 
-The script **deletes all solset records**, including drafts. If `INVENIO_LAZY_FIXTURES=on` is set, a Celery worker
-must be running. If records are missing after `reset`, run this script once the server is up.
+`fixture generate` options: `-o/--output` (default `app_data/solset.jsonl`, the only file that is loaded),
+`--seed` (default `42`), `--vocab-as-string` (observatory and instrument as strings instead of `{"id": ...}`).
+Enum and vocabulary values are spread evenly over the records, and a summary is written to `generator_report.txt`
+next to the output. The observatory and instrument IDs are listed in `butler/generator.py` and must match
+`app_data/vocabularies/*.yaml`.
+
+`fixture rebuild` needs the services running (`./run.sh run` in another terminal), **deletes all solset records**
+including drafts, and needs a Celery worker for indexing. If records are missing after `reset`, run it once the
+server is up.
+
+`bench` starts `./run.sh run` itself unless a server already answers (`--no-server` forbids starting one). It
+measures `GET /api/solset/<pid>` and caches results per (records, snapshots). Every records count has its own folder,
+`butler/data/bench/<records>/`, holding the CSVs, `summary.md` and the HTML charts (`fetch_times.html`,
+`load_times.html`) with snapshots lengths in ascending order. Before generating, `bench` and `fixture rebuild -r -s` check what is loaded (record count, snapshots length of the middle record, index count); if it already matches, generate + load are skipped (`--force` overrides). `-r` is a single number; `-s` is a number or a comma-separated list, and the named lengths are measured again; `--no-charts` skips the charts and `butler bench charts [-r N] [--show]` rebuilds them from the cache.
+Charts need pandas and plotly (in the `dev` extra).
 
 A change of a field type in the model (`models/solset/metadata.yaml`) changes the search index mapping, which needs
 `./run.sh reset`.

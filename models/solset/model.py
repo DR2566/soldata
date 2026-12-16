@@ -49,10 +49,10 @@ solset_model = model(
         # Search: do not store the (huge) snapshots array in the index _source,
         # so no search path (global RDM search, /api/solset, drafts) returns it.
         # The field is still indexed and searchable; the DB keeps the full record.
-        PatchIndexMapping({"_source": {"excludes": ["metadata.snapshots"]}}),
-        PrependMixin("RecordService", NoSnapshotsReadMixin),
-        PrependMixin("RecordService", NoSnapshotsReadDraftMixin),
-        PrependMixin("RecordService", NoSnapshotsUpdateDraftMixin),
+        # PatchIndexMapping({"_source": {"excludes": ["metadata.snapshots"]}}),
+        # PrependMixin("RecordService", NoSnapshotsReadMixin),
+        # PrependMixin("RecordService", NoSnapshotsReadDraftMixin),
+        # PrependMixin("RecordService", NoSnapshotsUpdateDraftMixin),
     ],
     configuration={
         "ui_blueprint_name": "solset_ui"
