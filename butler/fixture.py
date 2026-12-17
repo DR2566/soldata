@@ -7,7 +7,6 @@ from butler.config import FIXTURE, INDEX_TIMEOUT
 
 # Deleted in this order (children first); all rows of these tables belong to solset.
 TABLES = [
-    "snapshot",
     "solset_parent_record_state", "solset_parents_community",
     "solset_files", "solset_media_files", "solset_draft_files", "solset_draft_media_files",
     "solset_metadata_version", "solset_metadata", "solset_draft_metadata", "solset_parent_metadata",
@@ -64,6 +63,8 @@ def purge(dry_run: bool = False) -> int:
         _sql("delete from pidstore_redirect where pid_id in "
              "(select id from pidstore_pid where object_uuid in (select id from _ids))")
         _sql("delete from pidstore_pid where object_uuid in (select id from _ids)")
+        # TRUNCATE, not DELETE: millions of dead rows would be vacuumed during the next load
+        _sql("truncate table snapshot restart identity")
         for table in TABLES:
             _sql(f"delete from {table}")
         db.session.commit()
