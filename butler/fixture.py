@@ -7,6 +7,7 @@ from butler.config import FIXTURE, INDEX_TIMEOUT
 
 # Deleted in this order (children first); all rows of these tables belong to solset.
 TABLES = [
+    "snapshot",
     "solset_parent_record_state", "solset_parents_community",
     "solset_files", "solset_media_files", "solset_draft_files", "solset_draft_media_files",
     "solset_metadata_version", "solset_metadata", "solset_draft_metadata", "solset_parent_metadata",
@@ -112,8 +113,9 @@ def current_state() -> tuple[int, int | None]:
         if not count:
             return 0, None
         snapshots = _sql(
-            "select jsonb_array_length((json::jsonb)->'metadata'->'snapshots') "
-            f"from solset_metadata order by id offset {count // 2} limit 1").scalar()
+            "select count(*) from snapshot where record_pid = "
+            f"(select json->>'id' from solset_metadata order by id offset {count // 2} limit 1)"
+        ).scalar()
         return count, snapshots
 
 

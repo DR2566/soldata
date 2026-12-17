@@ -16,9 +16,6 @@ dependencies = [
 ]
 requires-python = ">=3.14,<3.15"
 
-[project.scripts]
-butler = "butler.cli:main"
-
 [project.optional-dependencies]
 # installed automatically by ./run.sh for local development
 dev = [
@@ -28,6 +25,25 @@ dev = [
    "plotly",
 ]
 
+[project.scripts]
+butler = "butler.cli:main"
+
+[project.entry-points."invenio_db.models"]
+soldata_snapshot = "common.snapshot.models"
+
+[project.entry-points."invenio_db.alembic"]
+soldata = "common:alembic"
+
+[project.entry-points."invenio_base.apps"]          # UI application
+soldata_snapshot = "common.snapshot.ext:SnapshotExtension"
+
+[project.entry-points."invenio_base.api_apps"]      # REST application
+soldata_snapshot = "common.snapshot.ext:SnapshotExtension"
+
+[project.entry-points."invenio_base.api_blueprints"]
+soldata_snapshot = "common.snapshot.views:create_api_blueprint"
+
+# ui
 [project.entry-points."invenio_assets.webpack"]
 i18n = "i18n.webpack:theme"
 components = "ui.components.webpack:theme"
