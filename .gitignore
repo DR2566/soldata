@@ -3,7 +3,8 @@ app_data/solset.jsonl
 app_data/generator_report.txt
 CLAUDE.md
 skills/
-*.html
+butler/data/**/*.html
+overall_bench_results/compare.html
 
 #
 # Python gitignore
