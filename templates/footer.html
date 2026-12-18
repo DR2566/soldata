@@ -26,3 +26,15 @@ You can override any of these blocks to customize the footer.
   <a href="mailto:support@repo.com">support@repo.com</a>
 </p>
 {%- endblock footer_top_left -%}
+
+{%- block footer_top_right %}
+<a class="sol-institute-logo sol-institute-logo-footer"
+   href="https://www.asu.cas.cz/"
+   target="_blank"
+   rel="noopener noreferrer"
+   title="{{ _('Astronomical Institute of the Czech Academy of Sciences') }}">
+  <img src="{{ url_for('static', filename='images/logo_asu_cz.png') }}"
+       alt="{{ _('Astronomical Institute of the Czech Academy of Sciences') }}"
+       width="1400" height="437"/>
+</a>
+{%- endblock footer_top_right %}

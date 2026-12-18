@@ -36,3 +36,14 @@ Additional Elements (from invenio_app_rdm/header.html):
 Note: All blocks support {{ super() }} to preserve parent content.
 The navbar_inner block from invenio_theme is replaced by individual blocks in invenio_app_rdm.
 #}
+
+{%- block brand %}
+  {# The institute logo is the home link; the site name stays available to screen readers. #}
+  <a class="sol-institute-logo"
+     href="{{ invenio_url_for('invenio_app_rdm.index') }}"
+     title="{{ _(config.THEME_SITENAME) }} – {{ _('home') }}">
+    <img src="{{ url_for('static', filename='images/logo_asu_cz.png') }}"
+         alt="{{ _(config.THEME_SITENAME) }} – {{ _('Astronomical Institute of the Czech Academy of Sciences') }}, {{ _('home') }}"
+         width="1400" height="437"/>
+  </a>
+{%- endblock brand %}

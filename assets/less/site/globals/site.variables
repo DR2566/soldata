@@ -6,19 +6,30 @@
     Brand Colors
 --------------------*/
 
-@livelyGreen: #008691;
-@pink: #ff5b7f;
+// Solar institute palette
+@skyBlueLight: #8ecae6;
+@blueGreen: #219ebc;
+@deepSpaceBlue: #023047;
+@amberFlame: #ffb703;
+@princetonOrange: #fb8500;
 
-@primaryColor: @livelyGreen;
-@secondaryColor: @pink;
-@darkGrey: #707075;
+// AA-contrast (>= 5.7:1 on white) variant of @blueGreen for text, links and filled buttons
+@blueGreenDark: #166f86;
+
+// kept as aliases so anything that still references the old brand names follows the palette
+@livelyGreen: @blueGreenDark;
+@pink: @princetonOrange;
+
+@primaryColor: @blueGreenDark;
+@secondaryColor: @princetonOrange;
+@darkGrey: #5b6770;
 @lightGrey: #e4e4e3;
-@black: #040305;
+@black: #0b1a22;
 @white: #ffffff;
 
-@lightPrimaryColor: lighten(@primaryColor, 50);
-@lightSecondaryColor: lighten(@primaryColor, 50);
-@primaryDarkenColor: @darkGrey;
+@lightPrimaryColor: #e8f4fa;
+@lightSecondaryColor: #fff4e0;
+@primaryDarkenColor: @deepSpaceBlue;
 
 @selectionBackground: @lightGrey;
 @celledBorderColor: @primaryColor;
@@ -31,47 +42,47 @@
       Site Colors
 --------------------*/
 
-@green: #00b691;
-@red: darken(@pink, 20);
+@green: #2a9d8f;
+@red: #b3261e;
 @signupColor: @green;
 
 @accessRightOpen: @green;
 @accessRightRestricted: @red;
-@accessRightEmbargoed: @yellow;
-@accessRightMetadataOnly: @teal;
+@accessRightEmbargoed: @amberFlame;
+@accessRightMetadataOnly: @blueGreenDark;
 
 @restricted-components-background-color: #feeaea;
 @restricted-components-border-color: #e0b4b4;
 @embargoed-components-background-color: #fbf8ee;
 @embargoed-components-border-color: #c9ba9b;
 
-@footerLightColor: @primaryColor;
-@footerDarkColor: @primaryDarkenColor;
+@footerLightColor: @deepSpaceBlue;
+@footerDarkColor: #01202f;
 @subFooterColor: @footerDarkColor;
 @footerTextLightColor: #ffffff;
 @footerTextDarkColor: #ffffff;
 
-@navbar_background_image: linear-gradient(165deg, #008691, #008691, #00848e, #007e88, #00737d, #006971, #00636b, #006169, #006169);
-@navbar_background_color: @brandColor;
+@navbar_background_image: linear-gradient(135deg, #01202f 0%, @deepSpaceBlue 45%, #0a4a66 100%);
+@navbar_background_color: @deepSpaceBlue;
 
-@coverPageBackgroundColor: @livelyGreen;
+@coverPageBackgroundColor: @deepSpaceBlue;
 
 @errorTextColor: #9f3a38;
-@focusedFormBorderColor: #2185d0;
-@focusedFormMutedBorderColor: #2185d0;
+@focusedFormBorderColor: @blueGreen;
+@focusedFormMutedBorderColor: @blueGreen;
 
 @highlightHeaderColor: @lightGrey;
 @highlightBackgroundColor: @highlightHeaderColor;
 @highlightBackgroundColorHover:  darken(saturate(@highlightHeaderColor, 20), 15, relative);
 @highlightLandingPageBackgroundColor: @lightGrey;
-@selectedColor: #ededed;
+@selectedColor: #e8f4fa;
 
 @navbarBackgroundImage: @navbar_background_image;
 @navbarBackgroundColor: @navbar_background_color;
-@versionActiveColor: #d9edf7;
+@versionActiveColor: @lightPrimaryColor;
 
 @mutedAccordionHeaderColor: #f5f5f5;
-@defaultBrandColor: #434C5E;
+@defaultBrandColor: @deepSpaceBlue;
 
 @featuredListBackgroundColor: @primaryColor;
 
@@ -79,9 +90,9 @@
       Links
 --------------------*/
 
-@linkColor: #005b9e;
+@linkColor: @blueGreenDark;
 @linkUnderline: none;
-@linkHoverColor: darken(saturate(@linkColor, 20), 15, relative);
+@linkHoverColor: @deepSpaceBlue;
 @linkHoverUnderline: underline;
 
 /*-------------------
