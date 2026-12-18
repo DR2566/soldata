@@ -1,6 +1,7 @@
-import React, { useState } from "react";
-import { Button, Header, Icon, Message, Pagination } from "semantic-ui-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Button, Header, Icon, Loader, Message, Pagination } from "semantic-ui-react";
 import { i18next } from "@translations/i18next";
+import { SnapshotApi } from "./SnapshotApi";
 
 const PAGE_SIZE = 20;
 
@@ -15,14 +16,34 @@ const splitDatetime = (value) => {
 /** Helioprojective coordinates are in arcseconds. */
 const fmtRange = (a, b) => (a == null || b == null ? "–" : `${a} → ${b}`);
 
-export default function SnapshotList({ snapshots: all = [] }) {
-  // Snapshots arrive with the record (metadata.snapshots); paging is client-side.
+export default function SnapshotList({ pid }) {
+  const api = useMemo(() => new SnapshotApi(pid), [pid]);
   const [page, setPage] = useState(1);
-  const total = all.length;
-  const snapshots = {
-    items: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
-    total,
+  const [snapshots, setSnapshots] = useState({ items: [], total: 0 });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const getData = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await api.getSnapshots({ page, size: PAGE_SIZE });
+      setSnapshots(response);
+    } catch (e) {
+      setError(e);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    getData();
+  }, [api, page]);
+
+  if (error) {
+    return <Message negative>{i18next.t("Could not load snapshots.")}</Message>;
+  }
+
   const totalPages = Math.max(1, Math.ceil(snapshots.total / PAGE_SIZE));
 
   return (
@@ -33,17 +54,18 @@ export default function SnapshotList({ snapshots: all = [] }) {
         <span className="sol-badge">{snapshots.total}</span>
       </Header>
       <div className="sol-card">
-        <div>
-          {snapshots.items.length === 0 && (
+        <Loader active={loading} inline="centered" style={{ margin: "1em auto" }} />
+        <div style={{ opacity: loading ? 0.5 : 1, transition: "opacity 0.15s" }}>
+          {!loading && snapshots.items.length === 0 && (
             <Message info style={{ margin: 0, borderRadius: 0 }}>
               {i18next.t("No snapshots.")}
             </Message>
           )}
-          {snapshots.items.map((s, i) => {
+          {snapshots.items.map((s) => {
             const { date, time } = splitDatetime(s.datetime);
             const fov = s.field_of_view;
             return (
-              <div key={s.id ?? `${page}-${i}`} className="sol-snapshot-row">
+              <div key={s.id} className="sol-snapshot-row">
                 <div className="sol-snapshot-row-time">
                   <div className="sol-meta-label">
                     <Icon name="clock outline" />
