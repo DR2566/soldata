@@ -9,6 +9,7 @@ theme = WebpackThemeBundle(
             entry={
                 "solset_search": "./js/solset/search/index.js",
                 "solset_deposit_form": "./js/solset/forms/index.js",
+                "solset_record_detail": "./js/solset/record_detail/index.js",
             },
             dependencies={},
             devDependencies={},

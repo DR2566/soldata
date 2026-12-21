@@ -154,3 +154,72 @@ msgstr ""
 
 msgid "Published in:"
 msgstr ""
+
+msgid "Snapshots"
+msgstr "Snapshots"
+
+msgid "Could not load snapshots."
+msgstr "Could not load snapshots."
+
+msgid "Observation time"
+msgstr "Observation time"
+
+msgid "Field of view"
+msgstr "Field of view"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "preview"
+msgstr "Preview"
+
+msgid "download"
+msgstr "Download"
+
+msgid "SPASE metadata"
+msgstr "SPASE metadata"
+
+msgid "Observatory ID"
+msgstr "Observatory ID"
+
+msgid "Instrument"
+msgstr "Instrument"
+
+msgid "Measurement type"
+msgstr "Measurement type"
+
+msgid "Phenomenon type"
+msgstr "Phenomenon type"
+
+msgid "Provider processing level"
+msgstr "Provider processing level"
+
+msgid "Keyword"
+msgstr "Keyword"
+
+msgid "Start date"
+msgstr "Start date"
+
+msgid "Stop date"
+msgstr "Stop date"
+
+msgid "Wavelength"
+msgstr "Wavelength"
+
+msgid "Frequency"
+msgstr "Frequency"
+
+msgid "Observatory"
+msgstr "Observatory"
+
+msgid "Time range"
+msgstr "Time range"
+
+msgid "Classification"
+msgstr "Classification"
+
+msgid "No snapshots."
+msgstr "No snapshots."

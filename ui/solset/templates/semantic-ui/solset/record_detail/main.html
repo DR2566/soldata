@@ -63,3 +63,11 @@ Context variables available:
   </h1>
 </section>
 {%- endblock record_title -%}
+
+{%- block additional_record_details -%}
+  {# React island: SPASE table + paged snapshots (ui/solset/semantic-ui/js/solset/record_detail) #}
+  <div id="solset-record-detail"
+       data-pid="{{ record_ui['id'] }}"
+       data-record='{{ record_ui | tojson }}'></div>
+  {{ super() }}
+{%- endblock additional_record_details -%}

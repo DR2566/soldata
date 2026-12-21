@@ -8,14 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 14:42+0100\n"
+"POT-Creation-Date: 2026-12-18 12:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: invenio.cfg:28
 msgid "Soldata"
@@ -147,6 +147,30 @@ msgstr ""
 
 #: /Users/dr/Desktop/cesnet/code/soldata/templates/semantic-ui/invenio_app_rdm/site_footer.html:17
 msgid "InvenioRDM"
+msgstr ""
+
+msgid "Could not load snapshots."
+msgstr ""
+
+msgid "Snapshots"
+msgstr ""
+
+msgid "No snapshots."
+msgstr ""
+
+msgid "Observation time"
+msgstr ""
+
+msgid "Field of view"
+msgstr ""
+
+msgid "preview"
+msgstr ""
+
+msgid "download"
+msgstr ""
+
+msgid "SPASE metadata"
 msgstr ""
 
 msgid "No creation date found."

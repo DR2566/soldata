@@ -4,18 +4,14 @@ A data model for storing solar images at daily granularity
 from __future__ import annotations
 
 from oarepo_model.api import model
-from oarepo_model.customizations import PatchIndexMapping, PrependMixin
+from oarepo_model.customizations import AddServiceComponent
 from oarepo_model.datatypes.registry import from_yaml
 from ccmm_invenio.models import ccmm_preset_1_1_0
 from oarepo_communities.model.presets import communities_preset
 from oarepo_requests.model.presets.requests import requests_preset
 from oarepo_workflows.model.presets import workflows_preset
 
-from .mixins import (
-    NoSnapshotsReadDraftMixin,
-    NoSnapshotsReadMixin,
-    NoSnapshotsUpdateDraftMixin,
-)
+from .components import SnapshotsComponent
 
 # TODO: Consider letting users add an image/icon for the model,
 # so that the deposit model selection page is more visually appealing.
@@ -46,13 +42,7 @@ solset_model = model(
         # help with using customizations, please contact us at support@cesnet.cz and
         # specify the keyword "Invenio repository development" inside the subject or
         # mail body of the request.
-        # Search: do not store the (huge) snapshots array in the index _source,
-        # so no search path (global RDM search, /api/solset, drafts) returns it.
-        # The field is still indexed and searchable; the DB keeps the full record.
-        PatchIndexMapping({"_source": {"excludes": ["metadata.snapshots"]}}),
-        PrependMixin("RecordService", NoSnapshotsReadMixin),
-        PrependMixin("RecordService", NoSnapshotsReadDraftMixin),
-        PrependMixin("RecordService", NoSnapshotsUpdateDraftMixin),
+        AddServiceComponent(SnapshotsComponent),
     ],
     configuration={
         "ui_blueprint_name": "solset_ui"

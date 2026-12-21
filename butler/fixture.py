@@ -63,6 +63,8 @@ def purge(dry_run: bool = False) -> int:
         _sql("delete from pidstore_redirect where pid_id in "
              "(select id from pidstore_pid where object_uuid in (select id from _ids))")
         _sql("delete from pidstore_pid where object_uuid in (select id from _ids)")
+        # TRUNCATE, not DELETE: millions of dead rows would be vacuumed during the next load
+        _sql("truncate table snapshot restart identity")
         for table in TABLES:
             _sql(f"delete from {table}")
         db.session.commit()
@@ -112,8 +114,9 @@ def current_state() -> tuple[int, int | None]:
         if not count:
             return 0, None
         snapshots = _sql(
-            "select jsonb_array_length((json::jsonb)->'metadata'->'snapshots') "
-            f"from solset_metadata order by id offset {count // 2} limit 1").scalar()
+            "select count(*) from snapshot where record_pid = "
+            f"(select json->>'id' from solset_metadata order by id offset {count // 2} limit 1)"
+        ).scalar()
         return count, snapshots
 
 

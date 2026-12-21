@@ -626,6 +626,144 @@ a {
   border-top: 3px solid @amberFlame;
 }
 
+/* ---- Record detail components (React: ui/solset/.../record_detail) ------- */
+
+.sol-card {
+  background: var(--sol-surface);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--sol-radius);
+  box-shadow: var(--sol-shadow-sm);
+  overflow: hidden;
+}
+
+.sol-card-padded {
+  padding: 1.5rem;
+}
+
+.sol-section-title.ui.header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: @deepSpaceBlue;
+}
+
+.sol-badge {
+  display: inline-block;
+  min-width: 2.2em;
+  padding: 0.15em 0.7em;
+  border-radius: 2em;
+  background: @deepSpaceBlue;
+  color: @white;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sol-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+  gap: 1.5rem;
+}
+
+.sol-meta-item {
+  min-width: 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid @amberFlame;
+}
+
+.sol-meta-label {
+  margin-bottom: 0.25rem;
+  color: var(--sol-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.sol-meta-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: @deepSpaceBlue;
+  overflow-wrap: anywhere;
+}
+
+.sol-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sol-border);
+}
+
+.sol-chip {
+  padding: 0.3em 0.85em;
+  border-radius: 2em;
+  background: var(--sol-sky-pale);
+  border: 1px solid @skyBlueLight;
+  color: @deepSpaceBlue;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sol-snapshot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--sol-border);
+  transition: background-color 0.15s ease;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  &:hover {
+    background: var(--sol-sky-pale);
+  }
+
+  &-time {
+    flex: 1 1 11em;
+    min-width: 0;
+  }
+
+  &-fov {
+    flex: 2 1 15em;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-actions {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+@media all and (max-width: @largestMobileScreen) {
+  .sol-card-padded {
+    padding: 1.1rem;
+  }
+
+  #record-title {
+    font-size: 1.6rem;
+  }
+
+  .sol-snapshot-row-actions {
+    flex: 1 1 100%;
+
+    .ui.button {
+      flex: 1 1 0;
+      justify-content: center;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -697,6 +835,16 @@ a {
   }
 }
 
+// header icons: Semantic blows them up to 2.5em inside .ui.header
+.sol-section-title.ui.header > .icon {
+  font-size: 1em;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+  color: @blueGreen;
+}
+
 // navbar search button: palette orange instead of the default coral
 .outer-navbar .ui.action.input > .button,
 .outer-navbar .ui.input > .button {
@@ -711,6 +859,15 @@ a {
   .icon {
     color: @deepSpaceBlue;
   }
+}
+
+// untranslated vocabulary ids (spase://...) – keep them readable and wrap only at "/"
+.sol-id {
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal;
 }
 
 .sol-lead {
